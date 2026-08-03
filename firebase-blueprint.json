@@ -1,0 +1,109 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with coins, streak, and referral data",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "coins": { "type": "number" },
+        "totalEarnedCoins": { "type": "number" },
+        "welcomeBonusClaimed": { "type": "boolean" },
+        "referralCode": { "type": "string" },
+        "referredBy": { "type": "string" },
+        "referralCount": { "type": "number" },
+        "referralEarnings": { "type": "number" },
+        "role": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "lastLoginAt": { "type": "number" },
+        "dailyStreak": { "type": "number" },
+        "lastCheckinDate": { "type": "string" },
+        "spinsToday": { "type": "number" },
+        "lastSpinDate": { "type": "string" },
+        "scratchToday": { "type": "number" },
+        "lastScratchDate": { "type": "string" },
+        "adsWatchedToday": { "type": "number" },
+        "lastAdDate": { "type": "string" },
+        "isBanned": { "type": "boolean" },
+        "language": { "type": "string" }
+      },
+      "required": ["uid", "email", "coins", "role"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Wallet transaction log for coin credits and debits",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "type": { "type": "string" },
+        "amount": { "type": "number" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "timestamp": { "type": "number" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "userId", "type", "amount", "title", "timestamp"]
+    },
+    "RedeemRequest": {
+      "title": "RedeemRequest",
+      "description": "User payout redemption request",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "userName": { "type": "string" },
+        "inrAmount": { "type": "number" },
+        "coinsUsed": { "type": "number" },
+        "payoutMethod": { "type": "string" },
+        "payoutDetail": { "type": "string" },
+        "status": { "type": "string" },
+        "requestedAt": { "type": "number" },
+        "processedAt": { "type": "number" },
+        "transactionRefId": { "type": "string" }
+      },
+      "required": ["id", "userId", "inrAmount", "coinsUsed", "payoutMethod", "payoutDetail"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Offerwall task item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "rewardCoins": { "type": "number" },
+        "category": { "type": "string" },
+        "difficulty": { "type": "string" },
+        "timeEstimate": { "type": "string" },
+        "icon": { "type": "string" },
+        "instructions": { "type": "array" },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["id", "title", "rewardCoins"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles collection"
+    },
+    "/transactions/{txId}": {
+      "schema": "Transaction",
+      "description": "Coin transaction history collection"
+    },
+    "/redeems/{redeemId}": {
+      "schema": "RedeemRequest",
+      "description": "Payout redemption requests collection"
+    },
+    "/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Available offerwall tasks collection"
+    }
+  }
+}

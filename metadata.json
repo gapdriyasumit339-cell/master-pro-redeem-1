@@ -1,0 +1,6 @@
+{
+  "name": "Rewards & Redeem Platform",
+  "description": "A comprehensive rewards platform featuring daily check-ins, spin wheel, scratch cards, offerwalls, refer & earn, coin wallet, reward redemptions, and admin management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
